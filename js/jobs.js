@@ -102,7 +102,13 @@ function initMS(root, name, options, selected, cfg = {}) {
   const el = root.querySelector(`[data-ms="${name}"]`), box = el.querySelector(".ms-box"), chips = el.querySelector(".chips"), input = el.querySelector(".ms-in"), listEl = el.querySelector(".ms-list");
   const sel = new Set(selected), ph = input.getAttribute("placeholder") || "";
   /* the hint is only shown while nothing is selected */
-  const drawChips = () => { chips.innerHTML = [...sel].map(v => `<span class="ms-chip">${esc(v)}<button type="button" data-rm="${esc(v)}" aria-label="Remove">×</button></span>`).join(""); input.placeholder = sel.size ? "" : ph; };
+  /* one chip is shown; the rest are a "+N" count (hover it to see the names, click the field to change them) */
+  const drawChips = () => {
+    const all = [...sel], one = all.slice(0, 1);
+    chips.innerHTML = one.map(v => `<span class="ms-chip"><span class="t">${esc(v)}</span><button type="button" data-rm="${esc(v)}" aria-label="Remove">×</button></span>`).join("")
+      + (all.length > 1 ? `<span class="ms-chip more" title="${esc(all.slice(1).join(", "))}">+${all.length - 1}</span>` : "");
+    input.placeholder = sel.size ? "" : ph;
+  };
   const drawList = () => {
     const q = input.value.toLowerCase(), m = options().filter(o => o.toLowerCase().includes(q));
     listEl.innerHTML = (m.length ? m.map(o => `<div class="ms-opt" data-v="${esc(o)}">${cfg.people ? av(o) : ""}<span>${esc(o)}</span>${sel.has(o) ? `<span class="tick">${ic("check", 15)}</span>` : ""}</div>`).join("") : `<div class="ms-none">No results</div>`)

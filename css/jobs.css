@@ -269,3 +269,7 @@ select.in { appearance: none; -webkit-appearance: none; background: #fff url("da
 .dgrid2 .dc small { font-size: .78rem; }
 .dgrid2 .faces { padding-left: 8px; }
 .drawer .faces .pav { cursor: default; }
+
+/* multi-select: one chip plus a "+N" count */
+.ms-chip .t { max-width: 11rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ms-chip.more { background: #eef1f6; color: #475467; padding: 3px 10px; font-weight: 500; cursor: default; }
