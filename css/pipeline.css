@@ -56,10 +56,8 @@
 .pc .top .avatar { width: 30px; height: 30px; font-size: .68rem; }
 .pc .who b { font-weight: 500; font-size: .88rem; color: var(--ink); line-height: 1.25; display: block; }
 .hbadge { display: inline-block; background: #e8f7ee; color: #15803d; font-size: .66rem; padding: 1px 7px; border-radius: 99px; margin-top: 2px; }
-.aiscore { --c: #2563eb; position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--c) calc(var(--p) * 1%), #e8edf3 0); }
-.aiscore::before { content: ""; position: absolute; inset: 3.5px; border-radius: 50%; background: #fff; }
-.aiscore b { position: relative; font-size: .68rem; font-weight: 500; color: var(--c); line-height: 1; letter-spacing: -.02em; }
-.ai-hi { --c: #1a8f5a; } .ai-mid { --c: #2563eb; } .ai-lo { --c: #8593a4; }
+.airib { position: absolute; top: -1px; right: 10px; padding: 5px 7px 7px; border-radius: 0 0 8px 8px; color: #fff; font-size: .72rem; font-weight: 500; line-height: 1; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%); min-width: 38px; text-align: center; }
+.ai-hi { background: #1a8f5a; } .ai-mid { background: #2563eb; } .ai-lo { background: #8593a4; }
 .pc .meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: .76rem; color: #667085; }
 .pc .em { display: inline-flex; align-items: center; gap: 6px; min-width: 0; } .pc .em span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pc .em svg { flex: none; stroke-width: 1.8; }

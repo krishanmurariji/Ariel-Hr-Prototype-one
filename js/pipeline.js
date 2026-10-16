@@ -143,8 +143,7 @@ function srcLogo(src) {
   else if (k === "website") inner = ic("globe", 16); else if (k === "referral") inner = ic("userplus", 16); else if (k === "email") inner = ic("mail", 16); else inner = ic("file", 16);
   return `<span class="slogo" title="Source: ${esc(src)}">${inner}</span>`;
 }
-/* AI resume match as a small progress ring inside the card (replaces the old corner ribbon) */
-const ribbon = n => `<span class="aiscore ${n >= 80 ? "ai-hi" : n >= 70 ? "ai-mid" : "ai-lo"}" style="--p:${n}" title="AI resume match: ${n} of 100"><b>${n}</b></span>`;
+const ribbon = n => `<span class="airib ${n >= 80 ? "ai-hi" : n >= 70 ? "ai-mid" : "ai-lo"}" title="AI resume match: ${n} of 100">${n}%</span>`;
 function cardHTML(c) {
   const st = typeOf(c), picked = S.sel.has(c.id);
   return `<div class="pc ${picked ? "sel" : ""}" draggable="true" data-id="${c.id}" tabindex="0">
