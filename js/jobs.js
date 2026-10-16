@@ -32,7 +32,7 @@ const POS_DEPT = { "Backend Engineer": "Engineering", "Frontend Engineer": "Engi
 const DEPT_COLOR = { Engineering: "#2563eb", Design: "#7c4dff", Analytics: "#0d9488", People: "#d6457a", Sales: "#ea7a1a", Content: "#64748b" };
 const colorOf = s => PALETTE[[...s].reduce((a, c) => a + c.charCodeAt(0), 0) % PALETTE.length];
 const ini = n => n.split(/\s+/).map(s => s[0]).slice(0, 2).join("").toUpperCase();
-const av = n => `<span class="avatar" style="background:${colorOf(n)}">${ini(n)}</span>`;
+const av = n => `<span class="avatar" title="${n}">${faceImg(n)}</span>`;
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmtDate = d => d ? new Date(d + "T00:00:00").toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }) : "—";
 const shortDate = d => d ? new Date(d + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "";
@@ -221,7 +221,7 @@ function skillModal(onAdd) {
 function detailsDrawer(j) {
   const pct = j.vacancy ? Math.min(100, Math.round(j.hired / j.vacancy * 100)) : 0, left = daysLeft(j);
   const cell = (label, value) => `<div class="dc"><span>${label}</span><div>${value}</div></div>`;
-  const stack = list => list && list.length ? `<span class="faces">${list.slice(0, 5).map(n => `<span class="pav" data-tip="${esc(n)}" style="background:${colorOf(n)}">${ini(n)}</span>`).join("")}${list.length > 5 ? `<span class="pav more" data-tip="${esc(list.slice(5).join(", "))}">+${list.length - 5}</span>` : ""}</span>` : '<span class="dmute">Not assigned</span>';
+  const stack = list => list && list.length ? `<span class="faces">${list.slice(0, 5).map(n => `<span class="pav" data-tip="${esc(n)}" >${faceImg(n)}</span>`).join("")}${list.length > 5 ? `<span class="pav more" data-tip="${esc(list.slice(5).join(", "))}">+${list.length - 5}</span>` : ""}</span>` : '<span class="dmute">Not assigned</span>';
   const body = `${j.description ? `<h4 class="first">About the role</h4><div class="about">${j.description}</div>` : ""}
     <div class="dgrid2">
       ${cell("Candidates applied", j.candidates)}
@@ -264,7 +264,7 @@ function linkModal(j) {
 const faces = (j, max = 5) => {
   const n = j.managers; if (!n.length) return '<span class="faces" style="color:#c0c8d4">—</span>';
   const shown = n.slice(0, max), rest = n.slice(max);
-  return `<span class="faces">${shown.map(x => `<span class="pav" data-tip="${esc(x)}" style="background:${colorOf(x)}">${ini(x)}</span>`).join("")}${rest.length ? `<span class="pav more" data-tip="${esc(rest.join(", "))}">+${rest.length}</span>` : ""}</span>`;
+  return `<span class="faces">${shown.map(x => `<span class="pav" data-tip="${esc(x)}" >${faceImg(x)}</span>`).join("")}${rest.length ? `<span class="pav more" data-tip="${esc(rest.join(", "))}">+${rest.length}</span>` : ""}</span>`;
 };
 const skillTags = (j, max) => j.skills.slice(0, max).map(s => `<span class="jtag">${esc(s)}</span>`).join("") + (j.skills.length > max ? `<span class="jtag rest">+${j.skills.length - max}</span>` : "");
 function endInfo(j) {

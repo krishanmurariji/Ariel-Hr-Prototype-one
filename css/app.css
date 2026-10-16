@@ -304,3 +304,8 @@ body.wide .side-foot .me-btn { gap: 12px; padding: 0 8px; }
 .ivav { width: 30px; height: 30px; border-radius: 50%; background: var(--c); color: #fff; display: grid; place-items: center; font-size: .66rem; font-weight: 500; flex: none; }
 .ivi .grow { flex: 1; min-width: 0; } .ivi b { display: block; font-weight: 500; font-size: .86rem; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ivi .grow span { font-size: .74rem; color: var(--muted); }
 .ivi em { font-style: normal; font-size: .74rem; color: var(--c); font-weight: 500; white-space: nowrap; filter: brightness(.8); }
+
+
+/* profile photos (assets/people) fill every avatar circle */
+.avatar, .pav, .ivav { overflow: hidden; }
+.avatar img, .pav img, .ivav img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; border-radius: inherit; display: block; }

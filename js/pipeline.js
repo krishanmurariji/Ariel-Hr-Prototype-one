@@ -27,7 +27,7 @@ const PJ = window.JOBS, JOBS_ALL = PJ.list.filter(j => j.active), PS = window.PI
 const PAL = ["#8b5cf6", "#0ea5a4", "#f59e0b", "#ef4444", "#1e88f5", "#ec4899", "#14b8a6", "#6366f1"];
 const colorOf = s => PAL[[...s].reduce((a, c) => a + c.charCodeAt(0), 0) % PAL.length];
 const ini = n => n.split(/\s+/).map(s => s[0]).slice(0, 2).join("").toUpperCase();
-const av = n => `<span class="avatar" style="background:${colorOf(n)}">${ini(n)}</span>`;
+const av = n => `<span class="avatar" title="${n}">${faceImg(n)}</span>`;
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmtDate = d => d ? new Date(d + "T00:00:00").toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }) : "—";
 const shortDate = d => d ? new Date(d + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "";
@@ -128,7 +128,7 @@ function editRecModal() {
 }function drawBrief() {
   const j = job(), pct = j.vacancy ? Math.min(100, j.hired / j.vacancy * 100) : 0, b = $("#brief");
   b.classList.toggle("show", !S.min);
-  const stack = (list, label) => `<span class="pg" title="${label}">${label}<span class="faces">${list.slice(0, 5).map(x => `<span class="pav" data-tip="${esc(x)}" style="background:${colorOf(x)}">${ini(x)}</span>`).join("")}${list.length > 5 ? `<span class="pav more" data-tip="${esc(list.slice(5).join(", "))}">+${list.length - 5}</span>` : ""}</span></span>`;
+  const stack = (list, label) => `<span class="pg" title="${label}">${label}<span class="faces">${list.slice(0, 5).map(x => `<span class="pav" data-tip="${esc(x)}" >${faceImg(x)}</span>`).join("")}${list.length > 5 ? `<span class="pav more" data-tip="${esc(list.slice(5).join(", "))}">+${list.length - 5}</span>` : ""}</span></span>`;
   b.innerHTML = `<div class="about2" id="about2">${j.description || "No description added yet."}</div>
     <div class="brow"><div class="vac" title="${j.hired} of ${j.vacancy} vacancies filled"><span class="l"><b>${j.hired}</b> filled</span><div class="bar ${pct >= 100 ? "good" : ""}"><i style="width:${pct}%"></i></div><span class="r"><b>${j.vacancy}</b> vacancies</span></div>
     ${stack(j.heads.length ? j.heads : j.managers, "Heads")}<div class="skl">${j.skills.map(s => `<span class="jtag">${esc(s)}</span>`).join("")}</div>${stack(j.managers, "Interviewers")}</div>`;

@@ -18,7 +18,7 @@ function renderBrandPanel() {
     </div>
     <div class="showcase" aria-hidden="true">
       <div class="card-float c1"><small>Headcount</small><div class="big">1,284</div><div class="delta">▲ 4.2% this quarter</div>
-        <div class="avatars"><b style="background:#1e88f5">AK</b><b style="background:#0ea5a4">RS</b><b style="background:#8b5cf6">MP</b><b style="background:#f59e0b">+9</b></div></div>
+        <div class="avatars"><b><img src="assets/people/p1.jpg" alt=""></b><b><img src="assets/people/p3.jpg" alt=""></b><b><img src="assets/people/p5.jpg" alt=""></b><b style="background:#f59e0b">+9</b></div></div>
       <div class="card-float c2"><small>Attendance today</small><div class="big">96.8%</div>
         <div class="bars"><i style="height:45%"></i><i style="height:60%"></i><i style="height:52%"></i><i style="height:70%"></i><i style="height:82%"></i><i style="height:76%"></i><i style="height:95%"></i></div></div>
       <div class="card-float c3"><small>Payroll run · October</small>

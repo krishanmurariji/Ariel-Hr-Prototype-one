@@ -4,7 +4,7 @@ const PJ = window.JOBS, PS = window.PIPE, TODAY = "2026-10-15";
 const PAL = ["#8b5cf6", "#0ea5a4", "#f59e0b", "#ef4444", "#1e88f5", "#ec4899", "#14b8a6", "#6366f1"];
 const colorOf = s => PAL[[...s].reduce((a, c) => a + c.charCodeAt(0), 0) % PAL.length];
 const ini = n => n.split(/\s+/).map(s => s[0]).slice(0, 2).join("").toUpperCase();
-const av = (n, cls = "") => `<span class="avatar ${cls}" style="background:${colorOf(n)}">${ini(n)}</span>`;
+const av = (n, cls = "") => `<span class="avatar ${cls}" title="${n}">${faceImg(n)}</span>`;
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const mdy = iso => { const d = iso.split("-"); return MON[+d[1] - 1] + " " + (+d[2]) + ", " + d[0]; };

@@ -68,7 +68,7 @@ function renderShell() {
     <nav class="nav" id="nav">
       ${MODULES.map((m, i) => `<button class="rail ${m.active ? "active" : ""}" data-i="${i}" aria-label="${m.name}">${ic(m.icon, 21)}<span class="lb">${m.name}</span></button>`).join("")}
     </nav>
-    <div class="side-foot"><button class="rail me-btn" id="meBtn" aria-label="Account"><span class="avatar" style="background:${u.color}">${u.initials}</span><span class="lb">${u.first}</span></button></div>
+    <div class="side-foot"><button class="rail me-btn" id="meBtn" aria-label="Account"><span class="avatar">${faceImg(u.name || u.first + " " + (u.last || ""))}</span><span class="lb">${u.first}</span></button></div>
     <div class="resizer" id="resizer" role="separator" aria-orientation="vertical" aria-label="Resize sidebar" tabindex="0" title="Drag to resize"><i></i></div>
   </aside>
   <div class="dd tray side-tray" id="bellMenu">
@@ -163,6 +163,10 @@ function renderShell() {
 }
 
 let toastTimer;
+/* the same person always gets the same photo (7 photos in assets/people) */
+const photoOf = n => "assets/people/p" + (1 + [...String(n)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % 7) + ".jpg";
+const faceImg = n => `<img src="${photoOf(n)}" alt="">`;
+
 function toast(msg) {
   const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show");
   clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
@@ -256,7 +260,7 @@ const savePrefs = p => { try { localStorage.setItem(PREF_KEY, JSON.stringify(p))
 function ivTimeline() {
   const days = []; D.interviews.forEach(i => { let d = days.find(x => x.date === i.date); if (!d) days.push(d = { date: i.date, items: [] }); d.items.push(i); });
   const hue = ["#1e88f5", "#8b5cf6", "#0ea5a4", "#f59e0b", "#ec4899", "#6366f1"], col = n => hue[[...n].reduce((a, c) => a + c.charCodeAt(0), 0) % hue.length];
-  return `<div class="ivt">${days.map(d => { const [dd, mm] = d.date.split(" "); return `<div class="ivday"><div class="ivd"><b>${dd}</b><span>${mm}</span></div><div class="ivl">${d.items.map(i => `<div class="ivi" style="--c:${col(i.candidate)}"><span class="ivav">${initials(i.candidate)}</span><div class="grow"><b>${i.candidate}</b><span>${i.stage}</span></div><em>${i.time}</em></div>`).join("")}</div></div>`; }).join("")}</div>`;
+  return `<div class="ivt">${days.map(d => { const [dd, mm] = d.date.split(" "); return `<div class="ivday"><div class="ivd"><b>${dd}</b><span>${mm}</span></div><div class="ivl">${d.items.map(i => `<div class="ivi" style="--c:${col(i.candidate)}"><span class="ivav">${faceImg(i.candidate)}</span><div class="grow"><b>${i.candidate}</b><span>${i.stage}</span></div><em>${i.time}</em></div>`).join("")}</div></div>`; }).join("")}</div>`;
 }
 
 function renderDashboard() {
