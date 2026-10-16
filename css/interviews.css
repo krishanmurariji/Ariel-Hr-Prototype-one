@@ -1,0 +1,56 @@
+/* ======================= Interview page: week calendar ======================= */
+.xtools .sdrop { margin-right: 2px; }
+.xtools #chips { display: inline-flex; }
+.sdrop { position: relative; border: 0; background: none; height: 36px; min-width: 36px; padding: 0 9px; border-radius: 99px; display: inline-flex; align-items: center; color: #3f4a5c; overflow: hidden; white-space: nowrap; transition: background .15s, color .15s; }
+.sdrop > svg:first-child { flex: none; stroke-width: 1.9; }
+.sdrop .sx { display: inline-flex; align-items: center; gap: 8px; max-width: 0; opacity: 0; margin-left: 0; overflow: hidden; font-size: .84rem; transition: max-width .28s ease, opacity .2s, margin .28s; }
+.sdrop:hover, .sdrop:focus-visible, .sdrop.open { background: #f1f5f9; color: var(--ink); }
+.sdrop:hover .sx, .sdrop:focus-visible .sx, .sdrop.open .sx { max-width: 280px; opacity: 1; margin-left: 8px; }
+.sdrop .sl { color: var(--muted); } .sdrop b { font-weight: 500; color: var(--ink); }
+.sdrop .n { background: #fff; border-radius: 99px; font-size: .72rem; padding: 1px 8px; color: #667085; }
+.sdrop .sx svg { color: var(--muted); stroke-width: 2; }
+.sdrop .fdot2 { position: absolute; top: 7px; right: 7px; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); border: 2px solid #fff; }
+.sdrop:hover .fdot2, .sdrop.open .fdot2 { display: none; }
+.xtools .flip { margin: 0 6px; } .xtools .flip .cnt { min-width: 110px; }
+
+.calcard { background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+.calbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 18px; border-bottom: 1px solid var(--line); font-size: .8rem; color: var(--muted); }
+.legend { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; } .legend span { display: inline-flex; align-items: center; gap: 6px; } .legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.legend b { font-weight: 500; color: var(--ink); }
+.calwrap { overflow: auto; position: relative; scrollbar-width: thin; scrollbar-color: transparent transparent; } .calwrap:hover { scrollbar-color: #cdd5e0 transparent; }
+.calwrap::-webkit-scrollbar { width: 8px; height: 8px; } .calwrap::-webkit-scrollbar-thumb { background: transparent; border-radius: 8px; } .calwrap:hover::-webkit-scrollbar-thumb { background: #cdd5e0; }
+.cal { min-width: 760px; }
+.calh { display: grid; grid-template-columns: 58px repeat(7, minmax(0, 1fr)); position: sticky; top: 0; z-index: 4; background: #fff; border-bottom: 1px solid var(--line); }
+.dh { text-align: center; padding: 10px 0 9px; border-left: 1px solid #f1f4f8; } .dh small { display: block; font-size: .68rem; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.dh b { font-size: 1.25rem; font-weight: 400; color: var(--ink); display: inline-grid; place-items: center; min-width: 34px; height: 34px; border-radius: 50%; margin-top: 2px; }
+.dh.today b { background: var(--blue); color: #fff; } .dh.today small { color: var(--blue-dark); }
+.calb { display: grid; grid-template-columns: 58px repeat(7, minmax(0, 1fr)); }
+.gut span { display: block; font-size: .68rem; color: #a3adbb; text-align: right; padding-right: 10px; transform: translateY(-7px); } .gut span:first-child { visibility: hidden; }
+.col { position: relative; border-left: 1px solid #f1f4f8; cursor: pointer; background-image: repeating-linear-gradient(to bottom, #eef1f6 0, #eef1f6 1px, transparent 1px, transparent var(--rh)); }
+.col.wknd { background-color: #fafbfd; } .col.today { background-color: #f5f9ff; }
+.col:hover { background-color: #fbfcfe; } .col.today:hover { background-color: #f0f6ff; }
+.ev { position: absolute; border-radius: 9px; border-left: 3px solid var(--blue); background: var(--blue-50); padding: 4px 8px; overflow: hidden; cursor: pointer; font-size: .72rem; line-height: 1.3; color: #475467; transition: box-shadow .15s; z-index: 2; }
+.ev:hover { box-shadow: 0 6px 16px rgba(15,23,42,.14); z-index: 3; }
+.ev b { display: block; font-weight: 500; color: var(--ink); font-size: .78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ev span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ev.good { background: #e8f7ee; border-color: #16a34a; } .ev.bad { background: #fdeaea; border-color: #dc2626; opacity: .8; } .ev.bad b { text-decoration: line-through; }
+.now { position: absolute; left: 0; right: 0; height: 0; border-top: 2px solid #ef4444; z-index: 3; pointer-events: none; } .now::before { content: ""; position: absolute; left: -5px; top: -6px; width: 10px; height: 10px; border-radius: 50%; background: #ef4444; }
+
+/* event drawer */
+.evrow { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 13px 0; border-bottom: 1px solid #f1f4f8; font-size: .9rem; } .evrow:last-child { border-bottom: 0; }
+.evrow > span { color: var(--muted); } .evrow > div { color: var(--ink); }
+.evrow small { color: var(--muted); display: block; font-size: .78rem; margin-top: 2px; }
+.pcard2 { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; margin-bottom: 8px; }
+.pcard2 .avatar { width: 44px; height: 44px; font-size: .85rem; }
+.pcard2 b { display: block; font-weight: 500; color: var(--ink); } .pcard2 small { color: var(--muted); font-size: .8rem; }
+.mode { display: inline-flex; align-items: center; gap: 7px; } .mode svg { color: var(--muted); stroke-width: 1.8; }
+.st { display: inline-flex; padding: 3px 11px; border-radius: 99px; font-size: .76rem; } .st.info { background: var(--blue-50); color: var(--blue-dark); } .st.good { background: #e8f7ee; color: #15803d; } .st.bad { background: #fdeaea; color: #c02626; }
+.whoi { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; } .whoi:last-child { margin-bottom: 0; } .whoi .avatar { width: 26px; height: 26px; font-size: .62rem; }
+@media (max-width: 900px) { .xtools .flip .cnt { min-width: 80px; } }
+
+.wkcount { font-weight: 500; color: var(--ink); font-size: .84rem; }
+.calbar .legend { margin-left: auto; }
+
+
+.calbar .legend { display: flex; flex: none; margin-left: auto; gap: 16px; }
+

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · Ariel HR</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body data-page="login">
+<div class="stage">
+  <section class="art"><canvas id="lines"></canvas><canvas id="net"></canvas><p class="tag">people, <b>thoughtfully</b> connected.</p></section>
+  <section class="side">
+  <img class="logo" src="assets/logo.webp" alt="Ariel Software Solutions">
+  <div class="wrap">
+    <h1 class="brandname" aria-label="Ariel HR">Ar<span class="idot" aria-hidden="true">ı</span>el HR</h1>
+    <p class="sub">Sign in to your workspace.</p>
+
+    <form id="loginForm" novalidate>
+      <div class="alert" id="loginAlert" role="alert"></div>
+      <div class="field">
+        <label for="email">Work email</label>
+        <div class="input"><input id="email" name="email" type="email" placeholder="you@company.com" autocomplete="username" autofocus></div>
+        <div class="error">Enter a valid work email address.</div>
+      </div>
+      <div class="field">
+        <label for="password">Password <a href="forgot-password.html">Forgot password?</a></label>
+        <div class="input">
+          <input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password">
+          <button class="toggle" type="button" aria-label="Show password"></button>
+        </div>
+        <div class="error">Enter your password.</div>
+      </div>
+      <button class="btn" id="loginBtn" type="submit">Sign in</button>
+    </form>
+  </div>
+  <p class="foot">© Ariel Software Solutions</p>
+  </section>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/logo-paths.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

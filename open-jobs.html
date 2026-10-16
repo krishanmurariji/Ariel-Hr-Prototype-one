@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ariel Software Solutions - Open Recruitments</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/openjobs.css">
+</head>
+<body class="oj">
+  <header class="pnav">
+    <img class="plogo" src="assets/logo.webp" alt="Ariel Software Solutions">
+    <label class="search"><span id="sIcon"></span><input id="q" type="search" placeholder="Search job listings" aria-label="Search job listings"></label>
+    <div class="rolef"><span id="fIcon"></span><select id="role" aria-label="Filter by role"><option value="">All roles</option></select></div>
+  </header>
+  <main class="wrap">
+    <div class="grid" id="out"></div>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script src="js/jobs-data.js"></script>
+  <script src="js/openjobs.js"></script>
+</body>
+</html>
