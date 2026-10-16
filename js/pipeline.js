@@ -296,7 +296,7 @@ function fillDrawer() {
     <button class="xbtn fb" data-d="offer" aria-label="Send LOI">${ic("send", 18)}<span class="xl">Send LOI</span></button>
     <button class="xbtn fb" data-d="docs" aria-label="Request documents">${ic("file", 18)}<span class="xl">Request documents</span></button>
     <button class="xbtn fb" data-d="note" aria-label="Chat and notes">${ic("chat", 18)}<span class="xl">Chat &amp; Notes</span></button>
-    <button class="btn blue" data-d="profile">Full profile</button>`;
+    <button class="btn blue" data-d="profile">Open</button>`;
 }
 function openCand(id) {
   const d = openDrawer("", "", ""); drawerCand = id; fillDrawer();
