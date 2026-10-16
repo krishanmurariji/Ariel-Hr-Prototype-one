@@ -95,7 +95,7 @@ function confirmBox(title, msg, label, danger, onYes) {
 /* ---------- multi-select field ---------- */
 function msField(name, label, o = {}) {
   return `<div class="fld ${o.cls || ""}" data-fld="${name}"><label>${label}${o.req ? "<em>*</em>" : ""}</label>
-    <div class="ms" data-ms="${name}"><div class="ms-box"><span class="chips" style="display:contents"></span><input class="ms-in" placeholder="${o.ph || "Select"}" autocomplete="off"></div><div class="ms-list"></div></div>
+    <div class="ms" data-ms="${name}"><div class="ms-box${o.tail ? " has-tail" : ""}"><span class="chips" style="display:contents"></span><input class="ms-in" placeholder="${o.ph || "Select"}" autocomplete="off">${o.tail || ""}</div><div class="ms-list"></div></div>
     <div class="ferr">This field is required.</div></div>`;
 }
 function initMS(root, name, options, selected, cfg = {}) {
@@ -122,7 +122,7 @@ function initMS(root, name, options, selected, cfg = {}) {
   };
   const open = () => { el.classList.add("open"); drawList(); place(); };
   const sc = el.closest(".mbody"); if (sc) sc.addEventListener("scroll", () => el.classList.remove("open"), { passive: true });
-  box.addEventListener("click", e => { if (e.target.closest("[data-rm]")) return; input.focus(); open(); });
+  box.addEventListener("click", e => { if (e.target.closest("[data-rm], .ms-tail")) return; input.focus(); open(); });
   input.addEventListener("input", open);
   input.addEventListener("keydown", e => { if (e.key === "Backspace" && !input.value && sel.size) { sel.delete([...sel].pop()); drawChips(); drawList(); } });
   chips.addEventListener("click", e => { const b = e.target.closest("[data-rm]"); if (b) { sel.delete(b.dataset.rm); drawChips(); drawList(); el.closest(".fld").classList.remove("err"); } });
@@ -163,9 +163,9 @@ function jobModal(job, mode) {
         <div class="fld s2" data-fld="start"><label>Start Date <em>*</em></label><input class="in" type="date" name="start_date" value="${j.start}"><div class="ferr">Choose a start date.</div></div>
         <div class="fld s2"><label>End Date</label><input class="in" type="date" name="end_date" value="${j.end || ""}"></div>
         ${msField("survey_templates", "Survey Templates", { cls: "s3", ph: "Add templates" })}
-        ${msField("skills", 'Skills <button type="button" class="btn sm ghost" id="syncSk">' + ic("syncc", 13) + " Sync</button>", { cls: "s3", ph: "Search and add skills" })}
+        ${msField("skills", "Skills", { cls: "s3", ph: "Search and add skills", tail: '<button type="button" class="btn sm ghost ms-tail" id="syncSk">' + ic("syncc", 13) + " Sync</button>" })}
         <div class="s6 pills">
-          ${pill("is_published", "Is Published?", j.published)}${pill("closed", "Closed", j.closed)}${pill("optional_profile_image", "Optional Profile Image?", j.optImage)}
+          ${pill("is_published", "Publish", j.published)}${pill("closed", "Close", j.closed)}${pill("optional_profile_image", "Optional Profile Image?", j.optImage)}
           ${pill("optional_resume", "Optional Resume?", j.optResume)}${pill("publish_in_linkedin", "Post on LinkedIn", j.linkedin)}
         </div>
         <div id="liWrap" class="s6" style="${j.linkedin ? "" : "display:none"}">${msField("linkedin_accounts", "LinkedIn Accounts", { ph: "---Choose LinkedIn Account---" })}</div>
